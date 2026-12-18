@@ -159,7 +159,7 @@ struct MenuContentView: View {
             }
             Divider()
             Toggle("Show CPU in menu bar", isOn: $showCPU).toggleStyle(.checkbox)
-            Toggle("Launch at login", isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin)).toggleStyle(.checkbox)
+            Toggle("Launch at login", isOn: Binding(get: { launchAtLogin }, set: { setLaunchAtLogin($0) })).toggleStyle(.checkbox)
             if let loginError { Text(loginError).font(.caption).foregroundStyle(.orange) }
             HStack {
                 Spacer()
