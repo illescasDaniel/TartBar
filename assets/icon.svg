@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="256" height="256" role="img">
+  <title>TartBar icon</title>
+  <desc>A rounded square with a gradient background, a box representing a virtual machine and a small activity line beneath it.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#c2255c"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <path d="M512 214 770 340v270L512 736 254 610V340z" fill="#fff" fill-opacity=".95"/>
+  <path d="M512 214 770 340 512 466 254 340z" fill="#fff"/>
+  <path d="M512 466v270" stroke="#c2255c" stroke-opacity=".35" stroke-width="22"/>
+  <path d="M200 830h140l50-90 70 150 60-110 40 50h264" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,38 @@
+name: Release
+
+# Builds the unsigned app and attaches TartBar-<tag>.zip (+ SHA-256) to the GitHub release.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build and attach to (e.g. v1.0.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - name: Build (Release, unsigned)
+        run: |
+          xcodebuild -project TartBar.xcodeproj -scheme TartBar -configuration Release \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package
+        run: |
+          APP=build/Build/Products/Release/TartBar.app
+          test -d "$APP"
+          ditto -c -k --keepParent "$APP" "TartBar-${TAG}.zip"
+          shasum -a 256 "TartBar-${TAG}.zip" | tee "TartBar-${TAG}.zip.sha256"
+      - name: Attach to release
+        run: gh release upload "$TAG" "TartBar-${TAG}.zip" "TartBar-${TAG}.zip.sha256" --clobber --repo "$GITHUB_REPOSITORY"
